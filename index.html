@@ -79,8 +79,10 @@
   <!-- 顶部 sticky 楼盘切换 + 免责声明 -->
   <div class="sticky top-0 z-30 bg-white border-b border-gray-200" x-show="!loading && !error">
     <!-- 楼盘 Tab -->
-    <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100 gap-2">
+      <button @click="route='list'" class="text-xs text-gray-500 shrink-0 px-2 py-1" x-show="route !== 'list'">← 返回列表</button>
+      <div class="flex-1" x-show="route !== 'list'"></div>
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar shrink-0">
         <template x-for="p in phases" :key="p.id">
           <button
             @click="switchPhase(p.id)"
@@ -91,7 +93,6 @@
             x-text="p.name"></button>
         </template>
       </div>
-      <button @click="route='list'" class="text-xs text-gray-400 ml-2 shrink-0" x-show="route !== 'list'">← 返回列表</button>
     </div>
 
     <!-- 免责 banner（可折叠） -->
@@ -375,7 +376,7 @@
       </h1>
       <div class="text-xs text-gray-500 mb-4">
         提示：<span class="bg-yellow-100 px-1 rounded">黄色背景</span>表示该字段在勾选方案间存在差异。
-        最多对比 3 个方案。
+        最多对比 5 个方案。
       </div>
 
       <template x-if="selectedQuotes.length < 2">
@@ -752,8 +753,8 @@ function app() {
       if (i >= 0) {
         this.selected.splice(i, 1);
       } else {
-        if (this.selected.length >= 3) {
-          alert('最多对比 3 个方案');
+        if (this.selected.length >= 5) {
+          alert('最多对比 5 个方案');
           return;
         }
         this.selected.push(key);

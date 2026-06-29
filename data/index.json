@@ -21,10 +21,10 @@
     { "id": "102-L",    "label": "102 L 单转角",   "phases": ["phase-3", "phase-4"] },
     { "id": "102-U",    "label": "102 U 双转角",   "phases": ["phase-3", "phase-4"] },
     { "id": "164-L",    "label": "164 L 转角",     "phases": ["phase-3", "phase-4"] },
-    { "id": "tangyi-96",       "label": "[唐颐名邸] 96",       "phases": ["phase-3"] },
-    { "id": "tangyi-106",      "label": "[唐颐名邸] 106",      "phases": ["phase-3"] },
-    { "id": "tangyi-108-124",  "label": "[唐颐名邸] 108/124",  "phases": ["phase-3"] },
-    { "id": "tangyi-133",      "label": "[唐颐名邸] 133",      "phases": ["phase-3"] }
+    { "id": "tangyi-96",       "label": "96",       "phases": ["phase-3"] },
+    { "id": "tangyi-106",      "label": "106",      "phases": ["phase-3"] },
+    { "id": "tangyi-108-124",  "label": "108/124",  "phases": ["phase-3"] },
+    { "id": "tangyi-133",      "label": "133",      "phases": ["phase-3"] }
   ],
   "labels": {
     "profileBrand": "型材品牌",
