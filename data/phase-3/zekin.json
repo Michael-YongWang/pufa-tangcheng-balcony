@@ -1,0 +1,892 @@
+{
+  "id": "zekin",
+  "name": "正金门窗 ZEKIN",
+  "_source": {
+    "file": "浦发唐城三期团购报价方案.pdf",
+    "page": 1
+  },
+  "_note": "正金门窗（佛山市德斯莱斯家居科技有限公司）。含 3 系列：威纳森97（1.8mm 入门）、帕梅拉103（3.0mm 主壁厚抗风压更强）、观景138 推拉密封窗。报价含人工/运输/吊装/安装，不含税。每户型分方案一/方案二，方案一中间大玻璃 10mm，方案二 12mm；分双层中空 vs 三玻夹胶。",
+  "series": [
+    {
+      "id": "zekin-weinasen-97",
+      "name": "威纳森 97 单体系统窗（内开内倒）",
+      "_confidence": "high",
+      "spec": {
+        "profileBrand": "玮豪/欧纳（正金自有产业链）",
+        "profileGrade": "6063-T5 原生铝材",
+        "wallThicknessMm": "1.8（新国标）",
+        "frameDepthMm": 97,
+        "thermalBreakStrip": "PA66GF25（正金定制）",
+        "sealStrip": "江阴海达三元乙丙豪车级密封胶条，三道密封",
+        "surfaceTreatment": "氟碳喷涂",
+        "hardwareBrand": "德国 HOPPE 好博 + 德国 Roto 诺托铰链",
+        "screen": "标配 316 高透纱网，选配金钢网",
+        "glassBrand": "台玻原片（制镜级，3C 标志）",
+        "openingType": "内开内倒",
+        "warrantyYears": 15,
+        "warrantyDetail": "玻璃自爆起雾、五金、型材 15 年质保",
+        "insurer": "中国平安保险承保",
+        "drainage": "隐藏式排水",
+        "kValue": null,
+        "soundRating": null,
+        "windRating": null,
+        "colors": null
+      },
+      "specSource": {
+        "profileGrade": {
+          "file": "浦发唐城三期团购报价方案.pdf",
+          "page": 16
+        },
+        "wallThicknessMm": {
+          "file": "浦发唐城三期团购报价方案.pdf",
+          "page": 16
+        },
+        "hardwareBrand": {
+          "file": "浦发唐城三期团购报价方案.pdf",
+          "page": 16
+        },
+        "insurer": {
+          "file": "浦发唐城三期团购报价方案.pdf",
+          "page": 16
+        }
+      },
+      "quotes": [
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角",
+          "glass": "5+24Ar+5；大玻 10+18Ar+10 超白 LOWE",
+          "totalPrice": 17700,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空（10mm 大玻璃）",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 16
+          }
+        },
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角",
+          "glass": "5+1.41+5+18Ar+5；大玻 8+2.28+8+18Ar+10 超白 LOWE",
+          "totalPrice": 20200,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻两腔/夹胶中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 16
+          }
+        },
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角",
+          "glass": "5+24Ar+5；大玻 12+18Ar+12 超白 LOWE",
+          "totalPrice": 19300,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空（12mm 大玻璃）",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 16
+          }
+        },
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角",
+          "glass": "5+1.41+5+18Ar+5；大玻 8+2.28+8+18Ar+12 超白 LOWE",
+          "totalPrice": 21800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻两腔/夹胶中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 16
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角",
+          "glass": "大玻 10+18Ar+10",
+          "totalPrice": 19700,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 19
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角",
+          "glass": "大玻 8+2.28+8+18Ar+10 夹胶",
+          "totalPrice": 22400,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 19
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角",
+          "glass": "大玻 12+18Ar+12",
+          "totalPrice": 20900,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 19
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角",
+          "glass": "大玻 8+2.28+8+18Ar+12 夹胶",
+          "totalPrice": 23600,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 19
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角",
+          "glass": "大玻 10+18Ar+10",
+          "totalPrice": 18400,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 22
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角",
+          "glass": "大玻 8+2.28+8+18Ar+10 夹胶",
+          "totalPrice": 20800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 22
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角",
+          "glass": "大玻 12+18Ar+12",
+          "totalPrice": 19800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 22
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角",
+          "glass": "大玻 8+2.28+8+18Ar+12 夹胶",
+          "totalPrice": 21600,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 22
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角",
+          "glass": "大玻 10+18Ar+10",
+          "totalPrice": 20800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 25
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角",
+          "glass": "大玻 8+2.28+8+18Ar+10 夹胶",
+          "totalPrice": 23600,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 25
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角",
+          "glass": "大玻 12+18Ar+12",
+          "totalPrice": 22400,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 25
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角",
+          "glass": "大玻 8+2.28+8+18Ar+12 夹胶",
+          "totalPrice": 24600,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 25
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164",
+          "glass": "大玻 10+18Ar+10",
+          "totalPrice": 19900,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 28
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164",
+          "glass": "大玻 8+2.28+8+18Ar+10 夹胶",
+          "totalPrice": 22600,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 28
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164",
+          "glass": "大玻 12+18Ar+12",
+          "totalPrice": 21600,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 28
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164",
+          "glass": "大玻 8+2.28+8+18Ar+12 夹胶",
+          "totalPrice": 23700,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 28
+          }
+        }
+      ]
+    },
+    {
+      "id": "zekin-pamela-103",
+      "name": "帕梅拉 103 单体系统窗（内开内倒）",
+      "_confidence": "high",
+      "spec": {
+        "profileBrand": "玮豪/欧纳",
+        "profileGrade": "6063-T5",
+        "wallThicknessMm": "主壁厚 3.0（抗风压能力更强）",
+        "frameDepthMm": 103,
+        "thermalBreakStrip": "PA66GF25",
+        "sealStrip": "江阴海达三元乙丙",
+        "surfaceTreatment": "氟碳喷涂",
+        "hardwareBrand": "德国 HOPPE + 德国 Roto",
+        "screen": "标配高透纱网，选配金钢网",
+        "glassBrand": "台玻原片",
+        "openingType": "内开内倒",
+        "warrantyYears": 15,
+        "warrantyDetail": "玻璃自爆起雾、五金、型材 15 年",
+        "insurer": "中国平安保险",
+        "drainage": "隐藏式排水",
+        "kValue": null,
+        "soundRating": null,
+        "windRating": null,
+        "colors": null
+      },
+      "specSource": {
+        "wallThicknessMm": {
+          "file": "浦发唐城三期团购报价方案.pdf",
+          "page": 17
+        }
+      },
+      "quotes": [
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角",
+          "glass": "5+27Ar+5；大玻 10+20Ar+10",
+          "totalPrice": 19900,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 17
+          }
+        },
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角",
+          "glass": "大玻 8+2.28+8+20Ar+10 夹胶",
+          "totalPrice": 22400,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 17
+          }
+        },
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角",
+          "glass": "大玻 12+20Ar+12",
+          "totalPrice": 21500,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 17
+          }
+        },
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角",
+          "glass": "大玻 8+2.28+8+20Ar+12 夹胶",
+          "totalPrice": 23800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 17
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角",
+          "glass": "大玻 10+20Ar+10",
+          "totalPrice": 22300,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 20
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角",
+          "glass": "大玻 8+2.28+8+20Ar+10 夹胶",
+          "totalPrice": 24700,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 20
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角",
+          "glass": "大玻 12+20Ar+12",
+          "totalPrice": 23200,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 20
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角",
+          "glass": "大玻 8+2.28+8+20Ar+12 夹胶",
+          "totalPrice": 25900,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 20
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角",
+          "glass": "大玻 10+20Ar+10",
+          "totalPrice": 20800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 23
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角",
+          "glass": "大玻 8+2.28+8+20Ar+10 夹胶",
+          "totalPrice": 23000,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 23
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角",
+          "glass": "大玻 12+20Ar+12",
+          "totalPrice": 22200,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 23
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角",
+          "glass": "大玻 8+2.28+8+20Ar+12 夹胶",
+          "totalPrice": 24000,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 23
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角",
+          "glass": "大玻 10+20Ar+10",
+          "totalPrice": 23200,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 26
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角",
+          "glass": "大玻 8+2.28+8+20Ar+10 夹胶",
+          "totalPrice": 26000,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 26
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角",
+          "glass": "大玻 12+20Ar+12",
+          "totalPrice": 24800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 26
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角",
+          "glass": "大玻 8+2.28+8+20Ar+12 夹胶",
+          "totalPrice": 27000,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 26
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164",
+          "glass": "大玻 10+20Ar+10",
+          "totalPrice": 22200,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 29
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164",
+          "glass": "大玻 8+2.28+8+20Ar+10 夹胶",
+          "totalPrice": 24700,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案一·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 29
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164",
+          "glass": "大玻 12+20Ar+12",
+          "totalPrice": 23900,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·双层中空",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 29
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164",
+          "glass": "大玻 8+2.28+8+20Ar+12 夹胶",
+          "totalPrice": 25800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "方案二·三玻夹胶",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 29
+          }
+        }
+      ]
+    },
+    {
+      "id": "zekin-guanjing-138",
+      "name": "观景 138 推拉密封窗（带扶手）",
+      "_confidence": "high",
+      "spec": {
+        "profileBrand": "玮豪/欧纳",
+        "profileGrade": "6063-T5",
+        "wallThicknessMm": "主壁厚 2.2，下滑壁厚 4.0",
+        "frameDepthMm": 138,
+        "thermalBreakStrip": "PA66GF25",
+        "sealStrip": "江阴海达三元乙丙；硅化高性能密封毛条",
+        "surfaceTreatment": "氟碳喷涂",
+        "hardwareBrand": "正金标配锁具",
+        "screen": "标配 316 高透纱网",
+        "glassBrand": "台玻原片",
+        "openingType": "推拉密封窗",
+        "warrantyYears": 15,
+        "warrantyDetail": "玻璃自爆起雾、五金、型材 15 年",
+        "insurer": "中国平安保险",
+        "drainage": "隐藏式排水",
+        "kValue": null,
+        "soundRating": null,
+        "windRating": null,
+        "colors": null
+      },
+      "specSource": {
+        "wallThicknessMm": {
+          "file": "浦发唐城三期团购报价方案.pdf",
+          "page": 18
+        }
+      },
+      "quotes": [
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 无转角 推拉",
+          "glass": "5+15Ar+5",
+          "totalPrice": 17800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "bonus": "可选配晾衣架/分体式扶手",
+          "variantNote": "推拉密封窗（仅一档）",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 18
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 有转角 推拉",
+          "glass": "5+15Ar+5",
+          "totalPrice": 19600,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "bonus": "可选配晾衣架/分体式扶手",
+          "variantNote": "推拉密封窗",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 21
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 单转角 推拉",
+          "glass": "5+15Ar+5",
+          "totalPrice": 20000,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "推拉密封窗",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 24
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 双转角 推拉",
+          "glass": "5+15Ar+5",
+          "totalPrice": 22800,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "推拉密封窗",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 27
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164 推拉",
+          "glass": "5+15Ar+5",
+          "totalPrice": 21900,
+          "includes": [
+            "人工",
+            "运输",
+            "吊装",
+            "安装"
+          ],
+          "variantNote": "推拉密封窗",
+          "_source": {
+            "file": "浦发唐城三期团购报价方案.pdf",
+            "page": 30
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "浦发唐城封阳台报价 phase 数据",
+  "type": "object",
+  "required": ["phase", "meta", "brands"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "phase": { "type": "string", "description": "三期 / 四期 等" },
+    "meta": {
+      "type": "object",
+      "required": ["communityName", "collectedAt"],
+      "properties": {
+        "communityName": { "type": "string" },
+        "collectedAt": { "type": "string", "description": "数据采集日期 YYYY-MM-DD" },
+        "currency": { "type": "string", "default": "CNY" },
+        "note": { "type": "string" }
+      }
+    },
+    "brands": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/brand" }
+    }
+  },
+  "definitions": {
+    "source": {
+      "type": ["object", "null"],
+      "properties": {
+        "file": { "type": "string" },
+        "page": { "type": ["integer", "string", "null"] }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "required": ["id", "name", "series"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "_source": { "$ref": "#/definitions/source" },
+        "_note": { "type": "string" },
+        "series": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/series" }
+        }
+      }
+    },
+    "series": {
+      "type": "object",
+      "required": ["id", "name", "spec", "quotes"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "name": { "type": "string" },
+        "spec": { "$ref": "#/definitions/spec" },
+        "specSource": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/source" }
+        },
+        "quotes": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/quote" }
+        },
+        "_confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "_note": { "type": "string" }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "description": "型材系列的固定规格——不随户型变化的字段。读不出就填 null，不要猜。",
+      "properties": {
+        "profileBrand": { "type": ["string", "null"], "description": "型材品牌/供应商" },
+        "profileGrade": { "type": ["string", "null"], "description": "铝棒牌号 如 6063-T5" },
+        "wallThicknessMm": { "type": ["string", "number", "null"], "description": "壁厚（数字或范围如 1.8-2.0）" },
+        "frameDepthMm": { "type": ["string", "number", "null"], "description": "框厚度/占墙深度 mm" },
+        "thermalBreakStrip": { "type": ["string", "null"], "description": "隔热条品牌/规格" },
+        "sealStrip": { "type": ["string", "null"], "description": "密封胶条品牌/材质" },
+        "surfaceTreatment": { "type": ["string", "null"], "description": "表面处理工艺" },
+        "hardwareBrand": { "type": ["string", "null"], "description": "五金品牌" },
+        "screen": { "type": ["string", "null"], "description": "纱窗配置" },
+        "glassBrand": { "type": ["string", "null"], "description": "玻璃原片品牌" },
+        "openingType": { "type": ["string", "null"], "description": "开启方式：内开内倒 / 推拉 / 平开 等" },
+        "warrantyYears": { "type": ["integer", "string", "null"], "description": "整窗质保年限" },
+        "warrantyDetail": { "type": ["string", "null"], "description": "分项质保细节" },
+        "insurer": { "type": ["string", "null"], "description": "保险承保方" },
+        "drainage": { "type": ["string", "null"], "description": "排水设计" },
+        "kValue": { "type": ["string", "number", "null"], "description": "传热系数 K 值" },
+        "soundRating": { "type": ["string", "null"], "description": "隔音等级 dB" },
+        "windRating": { "type": ["string", "null"], "description": "抗风压等级" },
+        "colors": { "type": ["string", "null"], "description": "可选颜色" }
+      },
+      "additionalProperties": true
+    },
+    "quote": {
+      "type": "object",
+      "required": ["layoutId", "layoutLabel"],
+      "properties": {
+        "layoutId": {
+          "type": "string",
+          "description": "户型 slug，参考 data/index.json 的 layouts 字典"
+        },
+        "layoutLabel": { "type": "string", "description": "户型显示名" },
+        "glass": { "type": ["string", "null"], "description": "玻璃配置详情" },
+        "totalPrice": { "type": ["integer", "number", "null"], "description": "总价（元），无数据填 null" },
+        "originalPrice": { "type": ["integer", "number", "null"], "description": "原价（如有折扣前价格）" },
+        "discountedPrice": { "type": ["integer", "number", "null"], "description": "折扣后价（如九折/95折后）" },
+        "discountNote": { "type": ["string", "null"], "description": "折扣说明，如 '九折'" },
+        "unitPrice": { "type": ["string", "null"], "description": "单价（元/㎡ 或 元/扇）" },
+        "includes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "报价包含项 如 ['拆除','运输','安装','打胶']"
+        },
+        "bonus": { "type": ["string", "null"], "description": "赠送/优惠项" },
+        "variantNote": { "type": ["string", "null"], "description": "变体说明 如 '双层中空'/'三玻夹胶'/'升级泰诺风'" },
+        "_source": { "$ref": "#/definitions/source" },
+        "_priceAsOf": { "type": ["string", "null"], "description": "价格有效日期 YYYY-MM-DD" },
+        "_note": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

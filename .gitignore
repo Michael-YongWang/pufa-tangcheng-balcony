@@ -1,0 +1,21 @@
+# PDF/PPTX 原件不入 repo
+quotations/
+*.pdf
+*.pptx
+*.ppt
+*.doc
+*.docx
+
+# macOS
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+
+# 本地服务器临时文件
+*.log
+
+# Playwright/截图开发产物
+.playwright-mcp/
+*.png

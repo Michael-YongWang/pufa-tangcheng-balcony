@@ -1,0 +1,71 @@
+{
+  "id": "huajian-sangtian",
+  "name": "华建桑田博睿（宜景）SNIBIRE",
+  "_source": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 1 },
+  "_note": "山东华建铝业集团旗下。报价单列出桑田 86 单体 / 桑田 110 双内开（含纱窗、可使用 180° 角链），按户型给单价，可选升级：夹胶中空 (+1780~2320 元)、泰诺风隔热条 (+950~1240 元)。报价含材料/运输/吊装/安装，不含税。10 年质保，中国太平洋保险承保。PDF 未将 86 和 110 分开报价，视为同一报价组。",
+  "series": [
+    {
+      "id": "sangtian-86-110",
+      "name": "桑田 86 单体 / 桑田 110 双内开（同价）",
+      "_confidence": "high",
+      "spec": {
+        "profileBrand": "山东华建",
+        "profileGrade": "6060-T6 原生铝棒",
+        "wallThicknessMm": "1.8-2.0",
+        "frameDepthMm": null,
+        "thermalBreakStrip": "福建融海多腔体 PA66-GF25 玻纤尼龙（可升级泰诺风）",
+        "sealStrip": "江阴海达 EPDM 胶条，一体硫化焊接工艺；密封胶：德国瓦克",
+        "surfaceTreatment": "阿克苏诺贝尔进口氟碳粉末喷涂",
+        "hardwareBrand": "德国诺托 Roto 全套五金",
+        "screen": "含纱窗（标配）",
+        "glassBrand": "佳成 4SG 金晶超白（标配）",
+        "openingType": "双内开 / 单体内开内倒",
+        "warrantyYears": 10,
+        "warrantyDetail": "型材起泡脱漆变形、五金锁具铰链、隔热条开裂、胶条开裂风化、玻璃起雾自爆等 10 年质保",
+        "insurer": "中国太平洋保险承保",
+        "drainage": "地漏式排水，防蚊虫",
+        "kValue": null,
+        "soundRating": "隔音 4 级（厂家参考值）",
+        "windRating": "抗风压 9 级（厂家参考值）",
+        "colors": null
+      },
+      "specSource": {
+        "profileBrand": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 17 },
+        "hardwareBrand": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 17 },
+        "insurer": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 17 }
+      },
+      "quotes": [
+        { "layoutId": "112-flat",
+          "layoutLabel": "5/6/7 单元 112/115（无转角，4970 直线）",
+          "glass": "双层：小 6+16A(4SG)+6；大 10+19A(4SG)+10",
+          "totalPrice": 13800, "includes": ["材料","运输","吊装","安装"],
+          "variantNote": "基础双层中空；可升级夹胶中空 +1780；升级泰诺风 +950",
+          "_source": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 17 } },
+        { "layoutId": "112-L",
+          "layoutLabel": "5/6/7 单元 112/115（90° 转角，5130 宽）",
+          "glass": "双层：小 6+16A(4SG)+6；大 10+19A(4SG)+10",
+          "totalPrice": 16500, "includes": ["材料","运输","吊装","安装"],
+          "variantNote": "基础双层中空；可升级夹胶中空 +2030；升级泰诺风 +1080",
+          "_source": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 17 } },
+        { "layoutId": "164-L",
+          "layoutLabel": "2/8 单元 164（90° 转角，4850 主+1340 侧）",
+          "glass": "双层：小 6+16A(4SG)+6；大 10+19A(4SG)+10",
+          "totalPrice": 17300, "includes": ["材料","运输","吊装","安装"],
+          "variantNote": "基础双层中空；可升级夹胶中空 +2220；升级泰诺风 +1180",
+          "_source": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 18 } },
+        { "layoutId": "102-flat",
+          "layoutLabel": "9-13 单元 102（无转角，4880 直线）",
+          "glass": "双层：小 6+16A(4SG)+6；大 10+19A(4SG)+10",
+          "totalPrice": 15400, "includes": ["材料","运输","吊装","安装"],
+          "variantNote": "基础双层中空；可升级夹胶中空 +1880；升级泰诺风 +1000",
+          "_source": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 19 } },
+        { "layoutId": "102-L",
+          "layoutLabel": "9-13 单元 102（90° 转角，5000 宽）",
+          "glass": "双层：小 6+16A(4SG)+6；大 10+19A(4SG)+10",
+          "totalPrice": 19500, "includes": ["材料","运输","吊装","安装"],
+          "variantNote": "基础双层中空；可升级夹胶中空 +2320；升级泰诺风 +1240",
+          "_source": { "file": "浦发唐城三期&华建桑田（宜景）团购报价.pdf", "page": 19 } }
+      ]
+    }
+  ]
+}

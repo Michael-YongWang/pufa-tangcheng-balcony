@@ -1,0 +1,51 @@
+{
+  "phases": [
+    {
+      "id": "phase-3",
+      "name": "浦发唐城三期",
+      "dir": "phase-3",
+      "default": true
+    },
+    {
+      "id": "phase-4",
+      "name": "浦发唐城四期",
+      "dir": "phase-4",
+      "default": false,
+      "_note": "待新报价进入后填充"
+    }
+  ],
+  "layouts": [
+    { "id": "112-flat", "label": "112/115 平面", "phases": ["phase-3", "phase-4"] },
+    { "id": "112-L",    "label": "112/115 L 转角", "phases": ["phase-3", "phase-4"] },
+    { "id": "102-flat", "label": "102 平面",       "phases": ["phase-3"] },
+    { "id": "102-L",    "label": "102 L 单转角",   "phases": ["phase-3", "phase-4"] },
+    { "id": "102-U",    "label": "102 U 双转角",   "phases": ["phase-3", "phase-4"] },
+    { "id": "164-L",    "label": "164 L 转角",     "phases": ["phase-3", "phase-4"] },
+    { "id": "tangyi-96",       "label": "[唐颐名邸] 96",       "phases": ["phase-3"] },
+    { "id": "tangyi-106",      "label": "[唐颐名邸] 106",      "phases": ["phase-3"] },
+    { "id": "tangyi-108-124",  "label": "[唐颐名邸] 108/124",  "phases": ["phase-3"] },
+    { "id": "tangyi-133",      "label": "[唐颐名邸] 133",      "phases": ["phase-3"] }
+  ],
+  "labels": {
+    "profileBrand": "型材品牌",
+    "profileGrade": "铝棒牌号",
+    "wallThicknessMm": "壁厚 (mm)",
+    "frameDepthMm": "框厚度 (mm)",
+    "thermalBreakStrip": "隔热条",
+    "sealStrip": "密封胶条",
+    "surfaceTreatment": "表面处理",
+    "hardwareBrand": "五金品牌",
+    "screen": "纱窗",
+    "glassBrand": "玻璃品牌",
+    "openingType": "开启方式",
+    "warrantyYears": "质保年限",
+    "warrantyDetail": "质保细节",
+    "insurer": "保险承保",
+    "drainage": "排水设计",
+    "kValue": "传热系数 K",
+    "soundRating": "隔音等级",
+    "windRating": "抗风压等级",
+    "colors": "可选颜色"
+  },
+  "_note": "新增户型时先在 layouts 数组追加，再在 phase-N.json 的 quote.layoutId 引用。沪上木岛 PDF 是唐颐名邸小区，户型 slug 用 tangyi-NNN 规则。"
+}

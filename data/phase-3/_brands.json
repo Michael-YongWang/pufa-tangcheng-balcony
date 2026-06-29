@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema.json",
+  "phase": "三期",
+  "meta": {
+    "communityName": "浦发唐城三期",
+    "collectedAt": "2026-06-29",
+    "currency": "CNY",
+    "note": "首版数据，覆盖 9 个品牌。沪上木岛的报价实际是唐颐名邸小区，并非浦发唐城三期，仅作参考。"
+  },
+  "brands": [
+    { "id": "warren",            "file": "warren.json" },
+    { "id": "paihao",            "file": "paihao.json" },
+    { "id": "family",            "file": "family.json" },
+    { "id": "zekin",             "file": "zekin.json" },
+    { "id": "huajian-sangtian",  "file": "huajian-sangtian.json" },
+    { "id": "huajian-eoss",      "file": "huajian-eoss.json" },
+    { "id": "educe",             "file": "educe.json" },
+    { "id": "hennice",           "file": "hennice.json" },
+    { "id": "hushang-mudao",     "file": "hushang-mudao.json" }
+  ]
+}

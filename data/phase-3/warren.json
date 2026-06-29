@@ -1,0 +1,656 @@
+{
+  "id": "warren",
+  "name": "沃伦门窗 WARREN",
+  "_source": {
+    "file": "唐城三期沃伦门窗团购方案.pdf",
+    "page": 1
+  },
+  "_note": "PDF 共 20 页。展厅：上海市松江区月星家居商场负一楼 D-035。联系人：陈经理 130-5218-7636 / 刘经理 150-2194-3156 / 杨经理 178-3895-8085。",
+  "series": [
+    {
+      "id": "warren-jing-85",
+      "name": "静系列 85 内开窗",
+      "_confidence": "high",
+      "spec": {
+        "profileBrand": "山东华建（沃伦自研系列）",
+        "profileGrade": "6063-T5 高精级原生铝",
+        "wallThicknessMm": "国标 1.8mm",
+        "thermalBreakStrip": "沃伦自研 34mm PA66G25% 尼龙隔热条",
+        "sealStrip": "江阴海达 EPDM 密封胶条系统（三道密封五种胶条）",
+        "surfaceTreatment": "百米喷淋生产线 + 瑞士金马枪头",
+        "hardwareBrand": "深圳好博 HOPO + 有底座执手",
+        "screen": "沃伦原厂 316 高清金刚网（全屋赠送）",
+        "glassBrand": "全超白玻（信义/金晶），德国科梅林 4SG 柔性暖边中空，高透单银 low-e",
+        "openingType": "85 平齐内开内倒（柜脚 90°，可开 180°）",
+        "warrantyYears": 10,
+        "warrantyDetail": "铝型材 20 年；玻璃 10 年（25 年充气保留率不低于 85%）；胶条/隔热条 10 年；五金系统 10 年；纱窗系统 5 年",
+        "insurer": null,
+        "drainage": "下沉式排水设计 + 配新明排排水孔盖",
+        "kValue": "1.46 W/(m²·K)",
+        "soundRating": "4 级 Rw+Ctr=35 dB",
+        "windRating": "9 级 5000Pa（抗水压 6 级 700Pa，气密性 8 级）"
+      },
+      "specSource": {
+        "profileBrand": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 14
+        },
+        "profileGrade": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "wallThicknessMm": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "thermalBreakStrip": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "sealStrip": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "hardwareBrand": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "screen": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 19
+        },
+        "glassBrand": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "openingType": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "warrantyYears": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 9
+        },
+        "warrantyDetail": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 9
+        },
+        "kValue": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "soundRating": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        },
+        "windRating": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 10
+        }
+      },
+      "quotes": [
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 平面",
+          "glass": "小玻璃 5超白+PVB1.14夹胶+5超白高透 low-e+16中空 4SG+5超白；大玻璃 6超白+PVB1.14夹胶+6超白高透 low-e+16中空 4SG+10超白",
+          "totalPrice": 17200,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗，全系列标配加强中挺",
+          "variantNote": "全钢化超白夹胶玻璃配置（小玻璃选配三玻两腔价格不变）",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 14
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 L 转角",
+          "glass": "小玻璃 5超白+PVB1.14夹胶+5超白高透 low-e+16中空 4SG+5超白；大玻璃 6超白+PVB1.14夹胶+6超白高透 low-e+16中空 4SG+10超白",
+          "totalPrice": 19800,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗，全系列标配加强中挺",
+          "variantNote": "全钢化超白夹胶玻璃配置（小玻璃选配三玻两腔价格不变）",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 15
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 L 小转角",
+          "glass": "小玻璃 5超白+PVB1.14夹胶+5超白高透 low-e+16中空 4SG+5超白；大玻璃 6超白+PVB1.14夹胶+6超白高透 low-e+16中空 4SG+10超白",
+          "totalPrice": 18300,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗，全系列标配加强中挺",
+          "variantNote": "全钢化超白夹胶玻璃配置",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 16
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 U 双面转角",
+          "glass": "小玻璃 5超白+PVB1.14夹胶+5超白高透 low-e+16中空 4SG+5超白；大玻璃 6超白+PVB1.14夹胶+6超白高透 low-e+16中空 4SG+10超白",
+          "totalPrice": 22500,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗，全系列标配加强中挺",
+          "variantNote": "全钢化超白夹胶玻璃配置；PDF 此页静85 列标题写为'团购价'",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 17
+          },
+          "_note": "P.17 第一列标题在 PDF 中写为'团购价'（其他户型页是'静85'），按位置和价格梯度推断仍是静 85 系列报价。如不确定请与销售确认。"
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164 L 单转角",
+          "glass": "小玻璃 5超白+PVB1.14夹胶+5超白高透 low-e+16中空 4SG+5超白；大玻璃 8超白+PVB1.14夹胶+8超白高透 low-e+16中空 4SG+12超白",
+          "totalPrice": 22300,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗，全系列标配加强中挺",
+          "variantNote": "164 户型大玻璃升级为 8+8 夹胶 + 12 超白（较其他户型更厚）",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "warren-xingxiang-pro-85",
+      "name": "星享 PRO 85 平齐",
+      "_confidence": "high",
+      "spec": {
+        "profileBrand": "山东华建（沃伦星享 Pro 系列）",
+        "profileGrade": "6060-T66 超高精级原生铝",
+        "wallThicknessMm": "国标 2.0mm（1.8-2.0mm）",
+        "thermalBreakStrip": "德国泰诺风 34mm PA66 GF25 多腔体隔热条",
+        "sealStrip": "德国森佩理特一体折弯等压胶条 + 江阴海达三元乙丙密封条",
+        "surfaceTreatment": "百米喷淋生产线 + 瑞士金马枪头",
+        "hardwareBrand": "全套德国诺托 Roto 隐藏式五金 + 诺托无底座执手（可选配比利时索宾柯 +500/套）",
+        "screen": "沃伦原厂 316 高清金刚网（全屋赠送）",
+        "glassBrand": "全超白玻（信义/金晶），德国科梅林 4SG 柔性暖边中空，高透单银 low-e；三层中空钢化玻璃 CCCU 认证",
+        "openingType": "85 平齐双内开内倒",
+        "warrantyYears": 10,
+        "warrantyDetail": "铝型材 20 年；玻璃 10 年（25 年充气保留率不低于 85%）；胶条 10 年；诺托五金 10 年（ROTO 官方质保证书）；纱窗 5 年",
+        "insurer": null,
+        "drainage": "下沉式排水 + 新明排排水孔盖",
+        "kValue": "1.46 W/(m²·K)",
+        "soundRating": "4 级 Rw+Ctr=35 dB（检测报告 PG85 为 36 dB）",
+        "windRating": "9 级 5000Pa（气密 8 级，水密 700Pa）"
+      },
+      "specSource": {
+        "profileGrade": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        },
+        "wallThicknessMm": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        },
+        "thermalBreakStrip": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        },
+        "sealStrip": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        },
+        "hardwareBrand": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        },
+        "glassBrand": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        },
+        "openingType": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        },
+        "warrantyDetail": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 9
+        },
+        "kValue": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        },
+        "soundRating": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 20
+        },
+        "windRating": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 11
+        }
+      },
+      "quotes": [
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 平面",
+          "glass": "全钢化超白夹胶；小玻璃 5+PVB1.14+5+16A 4SG+5；大玻璃 6+PVB1.14+6+16A 4SG+10",
+          "totalPrice": 19000,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": "小玻璃选配三玻两腔价格不变",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 14
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 L 转角",
+          "glass": "同 112 平面",
+          "totalPrice": 21800,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": null,
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 15
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 L 小转角",
+          "glass": "同 112 平面",
+          "totalPrice": 20200,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": null,
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 16
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 U 双面转角",
+          "glass": "同 112 平面",
+          "totalPrice": 24800,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": null,
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 17
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164 L 单转角",
+          "glass": "大玻璃升级 8+PVB1.14+8+16A 4SG+12",
+          "totalPrice": 24600,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": "大玻璃比其他户型更厚",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "warren-xingxiang-pro-105",
+      "name": "星享 PRO 105 平齐",
+      "_confidence": "high",
+      "spec": {
+        "profileBrand": "山东华建（沃伦星享 Pro 系列）",
+        "profileGrade": "6060-T66 超高精级原生铝",
+        "wallThicknessMm": "国标 2.0mm",
+        "thermalBreakStrip": "德国泰诺风 34mm PA66 GF25 多腔体隔热条",
+        "sealStrip": "德国森佩理特一体折弯等压胶条 + 海达三元乙丙密封条",
+        "surfaceTreatment": "百米喷淋生产线 + 瑞士金马枪头",
+        "hardwareBrand": "全套德国诺托 Roto 隐藏式五金 + 诺托无底座执手 + 沃伦妙趣儿童锁（可选配比利时索宾柯 +500/套）",
+        "screen": "沃伦原厂 316 高透金刚网（弯框，整体强化）",
+        "glassBrand": "三层中空钢化玻璃，全超白（信义/金晶），德国科梅林 4SG，高透单银 low-e",
+        "openingType": "105 平齐双内开窗",
+        "warrantyYears": 10,
+        "warrantyDetail": "铝型材 20 年；玻璃 10 年（25 年充气保留率不低于 85%）；胶条 10 年；诺托五金 10 年；纱窗 5 年",
+        "insurer": null,
+        "drainage": "下沉式排水 + 新明排排水孔盖",
+        "kValue": "1.46 W/(m²·K)",
+        "soundRating": "4 级 Rw+Ctr=35 dB",
+        "windRating": "9 级 5000Pa"
+      },
+      "specSource": {
+        "profileGrade": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        },
+        "wallThicknessMm": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        },
+        "thermalBreakStrip": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        },
+        "sealStrip": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        },
+        "hardwareBrand": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        },
+        "glassBrand": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        },
+        "openingType": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        },
+        "kValue": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        },
+        "windRating": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 12
+        }
+      },
+      "quotes": [
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112/115 平面",
+          "glass": "三层中空钢化（详见星享 Pro 系列规格）",
+          "totalPrice": 20200,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": null,
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 14
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112/115 L 转角",
+          "glass": "三层中空钢化",
+          "totalPrice": 23160,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": null,
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 15
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 L 小转角",
+          "glass": "三层中空钢化",
+          "totalPrice": 21500,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": null,
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 16
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 U 双面转角",
+          "glass": "三层中空钢化",
+          "totalPrice": 26350,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": null,
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 17
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164 L 单转角",
+          "glass": "三层中空钢化，大玻璃 8+8 夹胶 + 12 超白",
+          "totalPrice": 26100,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": null,
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 18
+          }
+        }
+      ]
+    },
+    {
+      "id": "warren-jing-112-tuila",
+      "name": "静系列 112 窄边五轨推拉窗",
+      "_confidence": "high",
+      "spec": {
+        "profileBrand": "沃伦定制",
+        "profileGrade": "6063-T5 高精级",
+        "wallThicknessMm": "主受力公称壁厚 1.4~3.0mm",
+        "thermalBreakStrip": null,
+        "sealStrip": "硅化高性能密封毛条",
+        "surfaceTreatment": null,
+        "hardwareBrand": "沃伦定制五金",
+        "screen": "沃伦原厂 316 高清金刚网（全屋赠送）",
+        "glassBrand": null,
+        "openingType": "普通推拉带纱窗（五轨）",
+        "warrantyYears": 10,
+        "warrantyDetail": null,
+        "insurer": null,
+        "drainage": null,
+        "kValue": null,
+        "soundRating": null,
+        "windRating": null
+      },
+      "specSource": {
+        "profileGrade": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 13
+        },
+        "wallThicknessMm": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 13
+        },
+        "hardwareBrand": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 13
+        },
+        "openingType": {
+          "file": "唐城三期沃伦门窗团购方案.pdf",
+          "page": 13
+        }
+      },
+      "quotes": [
+        {
+          "layoutId": "112-flat",
+          "layoutLabel": "112 户型",
+          "glass": "5GLg+15T+5G",
+          "totalPrice": 15000,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗，无任何增项费用",
+          "variantNote": "推拉窗（含纱窗）",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 19
+          }
+        },
+        {
+          "layoutId": "112-L",
+          "layoutLabel": "112 转角户型",
+          "glass": "5GLg+15T+5G",
+          "totalPrice": 17500,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": "推拉窗",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 19
+          }
+        },
+        {
+          "layoutId": "164-L",
+          "layoutLabel": "164 户型",
+          "glass": "5GLg+15T+5G",
+          "totalPrice": 18700,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": "推拉窗",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 19
+          }
+        },
+        {
+          "layoutId": "102-L",
+          "layoutLabel": "102 户型",
+          "glass": "5GLg+15T+5G",
+          "totalPrice": 16200,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": "推拉窗",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 19
+          }
+        },
+        {
+          "layoutId": "102-U",
+          "layoutLabel": "102 U 户型",
+          "glass": "5GLg+15T+5G",
+          "totalPrice": 20700,
+          "includes": [
+            "运输",
+            "吊装",
+            "安装交付",
+            "加强中挺",
+            "金刚网纱窗"
+          ],
+          "bonus": "送全屋高清金刚网纱窗",
+          "variantNote": "推拉窗",
+          "_source": {
+            "file": "唐城三期沃伦门窗团购方案.pdf",
+            "page": 19
+          }
+        }
+      ]
+    }
+  ]
+}

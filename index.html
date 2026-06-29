@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>浦发唐城封阳台报价对比（AI 整理 · 仅供参考）</title>
+<meta name="description" content="浦发唐城三期/四期封阳台、封窗团购报价对比。数据由 AI 整理，仅供参考，请以销售提供原件为准。" />
+<meta name="theme-color" content="#fef3c7" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['-apple-system', 'BlinkMacSystemFont', '"PingFang SC"', '"Hiragino Sans GB"', '"Microsoft YaHei"', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<style>
+  html, body { -webkit-text-size-adjust: 100%; }
+  body { font-feature-settings: "tnum"; }
+
+  /* 滚动条收窄 */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+
+  /* 对比表第一列吸左 */
+  .compare-sticky-col {
+    position: sticky;
+    left: 0;
+    background: white;
+    z-index: 10;
+    box-shadow: 1px 0 0 #e5e7eb;
+  }
+
+  /* 差异行高亮 */
+  .diff-row { background: #fef9c3 !important; }
+  .diff-row .compare-sticky-col { background: #fef9c3 !important; }
+
+  /* 隐藏滚动条横滑条（chip 行） */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+
+  /* 卡片点击反馈 */
+  .tap-feedback:active { transform: scale(0.98); transition: transform 0.1s; }
+
+  /* bottom sheet */
+  .sheet-enter { animation: sheetIn 0.2s ease-out; }
+  @keyframes sheetIn {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans" x-data="app()" x-init="init()" x-cloak>
+
+  <!-- 加载中 -->
+  <template x-if="loading">
+    <div class="fixed inset-0 flex items-center justify-center bg-white z-50">
+      <div class="text-gray-400 text-sm">加载中…</div>
+    </div>
+  </template>
+
+  <!-- 错误 -->
+  <template x-if="error">
+    <div class="fixed inset-0 flex items-center justify-center bg-white z-50 p-6">
+      <div class="text-center">
+        <div class="text-red-500 font-semibold mb-2">数据加载失败</div>
+        <div class="text-gray-500 text-sm" x-text="error"></div>
+      </div>
+    </div>
+  </template>
+
+  <!-- 顶部 sticky 楼盘切换 + 免责声明 -->
+  <div class="sticky top-0 z-30 bg-white border-b border-gray-200" x-show="!loading && !error">
+    <!-- 楼盘 Tab -->
+    <div class="flex items-center justify-between px-4 py-3 border-b border-gray-100">
+      <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <template x-for="p in phases" :key="p.id">
+          <button
+            @click="switchPhase(p.id)"
+            :class="currentPhaseId === p.id
+              ? 'bg-gray-900 text-white'
+              : 'bg-gray-100 text-gray-600'"
+            class="px-3 py-1.5 rounded-full text-sm font-medium whitespace-nowrap"
+            x-text="p.name"></button>
+        </template>
+      </div>
+      <button @click="route='list'" class="text-xs text-gray-400 ml-2 shrink-0" x-show="route !== 'list'">← 返回列表</button>
+    </div>
+
+    <!-- 免责 banner（可折叠） -->
+    <div class="bg-yellow-50 border-b border-yellow-200">
+      <button
+        @click="disclaimerOpen = !disclaimerOpen"
+        class="w-full px-4 py-2 flex items-start gap-2 text-left">
+        <span class="text-yellow-600 shrink-0">⚠️</span>
+        <div class="flex-1 text-xs leading-relaxed text-yellow-900">
+          <div>
+            本站数据由 <b>AI 解析报价单</b> 自动整理，<b>不保证准确</b>。请以销售原件为准。
+            <span class="text-yellow-700 underline" x-text="disclaimerOpen ? '收起' : '展开完整说明'"></span>
+          </div>
+          <div x-show="disclaimerOpen" class="mt-2 space-y-1.5 text-yellow-900/90">
+            <p>建议各位邻居独立思考、仔细核对再做决策。</p>
+            <p>如果你觉得这是软广那就是；如果经销商、销售和你说这里面的数据有误，那以他们给的为准；如果你觉得这些数据不可信，那你要相信自己，你是对的。</p>
+            <p class="font-semibold">总之——独立思考，相信自己的判断。</p>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== 列表页 ========== -->
+  <main x-show="!loading && !error && route === 'list'" class="pb-32">
+    <!-- 筛选 chip 行 -->
+    <div class="sticky top-[100px] z-20 bg-gray-50 border-b border-gray-100 px-4 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button
+        @click="sheet = 'layout'"
+        :class="filterLayoutIds.length ? 'bg-gray-900 text-white' : 'bg-white border border-gray-300 text-gray-700'"
+        class="px-3 py-1.5 rounded-full text-sm whitespace-nowrap shrink-0">
+        户型 <span x-show="filterLayoutIds.length" x-text="`(${filterLayoutIds.length})`"></span> ▾
+      </button>
+      <button
+        @click="sheet = 'brand'"
+        :class="filterBrandIds.length ? 'bg-gray-900 text-white' : 'bg-white border border-gray-300 text-gray-700'"
+        class="px-3 py-1.5 rounded-full text-sm whitespace-nowrap shrink-0">
+        品牌 <span x-show="filterBrandIds.length" x-text="`(${filterBrandIds.length})`"></span> ▾
+      </button>
+      <button
+        @click="sortOrder = sortOrder === 'asc' ? 'desc' : 'asc'"
+        class="px-3 py-1.5 rounded-full text-sm whitespace-nowrap shrink-0 bg-white border border-gray-300 text-gray-700">
+        价格 <span x-text="sortOrder === 'asc' ? '↑' : '↓'"></span>
+      </button>
+      <label class="px-3 py-1.5 rounded-full text-sm whitespace-nowrap shrink-0 bg-white border border-gray-300 text-gray-700 flex items-center gap-1.5">
+        <input type="checkbox" x-model="filterThreeGlass" class="w-3.5 h-3.5"/>
+        含三玻/夹胶
+      </label>
+      <label class="px-3 py-1.5 rounded-full text-sm whitespace-nowrap shrink-0 bg-white border border-gray-300 text-gray-700 flex items-center gap-1.5">
+        <input type="checkbox" x-model="hideOffCommunity" class="w-3.5 h-3.5"/>
+        仅本小区
+      </label>
+      <button
+        @click="resetFilters()"
+        x-show="hasFilters()"
+        class="px-2 py-1.5 text-xs text-gray-500 shrink-0">清除</button>
+    </div>
+
+    <!-- 结果计数 -->
+    <div class="px-4 pt-3 pb-1 text-xs text-gray-400">
+      共 <span x-text="filteredQuotes.length" class="text-gray-700 font-medium"></span> 条报价
+      <span x-show="filteredQuotes.length < allQuotes.length" x-text="`（共 ${allQuotes.length} 条）`"></span>
+    </div>
+
+    <!-- 卡片列表 -->
+    <div class="px-3 py-2 space-y-2.5">
+      <template x-for="q in filteredQuotes" :key="q._key">
+        <div class="bg-white rounded-xl border border-gray-200 p-4 tap-feedback">
+          <div class="flex items-start gap-3">
+            <!-- 复选框 -->
+            <label class="pt-1 shrink-0" @click.stop>
+              <input
+                type="checkbox"
+                :checked="selected.includes(q._key)"
+                @change="toggleSelect(q._key)"
+                class="w-5 h-5 rounded text-gray-900 focus:ring-0"/>
+            </label>
+
+            <!-- 主信息 -->
+            <div class="flex-1 min-w-0" @click="route='detail'; detailKey=q._key; window.scrollTo(0,0)">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <div class="text-sm font-semibold text-gray-900 truncate">
+                  <span x-text="q.brandName"></span>
+                  <span class="text-gray-400 mx-1">·</span>
+                  <span x-text="q.seriesName"></span>
+                </div>
+                <span
+                  x-show="q._confidence === 'low'"
+                  class="shrink-0 text-[10px] px-1.5 py-0.5 bg-orange-100 text-orange-700 rounded">数据少</span>
+                <span
+                  x-show="(q.layoutId || '').startsWith('tangyi-')"
+                  class="shrink-0 text-[10px] px-1.5 py-0.5 bg-red-100 text-red-700 rounded">非本小区</span>
+              </div>
+              <div class="text-xs text-gray-500 mb-2 flex items-center gap-1 flex-wrap">
+                <span x-text="q.layoutLabel"></span>
+                <span class="text-gray-300">·</span>
+                <span x-text="q.variantNote || q.glass || '标准配置'" class="truncate"></span>
+              </div>
+
+              <div class="flex items-baseline gap-2 mb-2">
+                <template x-if="q.totalPrice !== null && q.totalPrice !== undefined">
+                  <div>
+                    <span class="text-2xl font-bold text-gray-900" x-text="`¥${q.totalPrice.toLocaleString()}`"></span>
+                    <template x-if="q.discountedPrice && q.discountedPrice !== q.totalPrice">
+                      <span class="ml-2 text-sm text-red-500" x-text="`折后 ¥${q.discountedPrice.toLocaleString()}`"></span>
+                    </template>
+                  </div>
+                </template>
+                <template x-if="q.totalPrice === null || q.totalPrice === undefined">
+                  <span class="text-base font-medium text-gray-400">价格待补</span>
+                </template>
+              </div>
+
+              <div class="flex items-center gap-1 flex-wrap">
+                <template x-for="chip in q._chips" :key="chip">
+                  <span class="text-[11px] px-1.5 py-0.5 bg-gray-100 text-gray-600 rounded" x-text="chip"></span>
+                </template>
+              </div>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <div x-show="filteredQuotes.length === 0" class="text-center text-gray-400 py-12 text-sm">
+        没有匹配的报价 · <button @click="resetFilters()" class="underline">清除筛选</button>
+      </div>
+    </div>
+
+    <!-- 底部对比浮动按钮 -->
+    <div
+      x-show="selected.length > 0"
+      x-transition.opacity
+      class="fixed bottom-4 left-4 right-4 z-40">
+      <button
+        @click="route='compare'; window.scrollTo(0,0)"
+        :disabled="selected.length < 2"
+        :class="selected.length >= 2 ? 'bg-gray-900' : 'bg-gray-400'"
+        class="w-full text-white py-3.5 rounded-full font-semibold flex items-center justify-center gap-2 shadow-lg">
+        <span x-text="selected.length >= 2 ? `并排对比 (${selected.length})` : `再选 ${2 - selected.length} 个开始对比`"></span>
+      </button>
+      <button
+        @click="selected = []"
+        class="absolute -top-2 -right-2 w-6 h-6 bg-white border border-gray-300 rounded-full text-xs text-gray-500 shadow"
+        title="清除选择">✕</button>
+    </div>
+  </main>
+
+  <!-- ========== 详情页 ========== -->
+  <main x-show="!loading && !error && route === 'detail'" class="pb-32" x-data>
+    <template x-if="detailQuote">
+      <div class="p-4 space-y-4">
+        <!-- 标题 -->
+        <div>
+          <div class="text-xs text-gray-400 mb-1" x-text="detailQuote.layoutLabel"></div>
+          <h1 class="text-xl font-bold">
+            <span x-text="detailQuote.brandName"></span>
+            <span class="text-gray-400 mx-1">·</span>
+            <span x-text="detailQuote.seriesName"></span>
+          </h1>
+          <div class="text-sm text-gray-600 mt-0.5" x-text="detailQuote.variantNote || ''"></div>
+        </div>
+
+        <!-- 价格卡 -->
+        <div class="bg-white border border-gray-200 rounded-xl p-4">
+          <div class="text-xs text-gray-500 mb-1">总价</div>
+          <template x-if="detailQuote.totalPrice !== null && detailQuote.totalPrice !== undefined">
+            <div>
+              <div class="text-3xl font-bold" x-text="`¥${detailQuote.totalPrice.toLocaleString()}`"></div>
+              <template x-if="detailQuote.discountedPrice && detailQuote.discountedPrice !== detailQuote.totalPrice">
+                <div class="text-sm text-red-500 mt-1">
+                  折后：<span x-text="`¥${detailQuote.discountedPrice.toLocaleString()}`"></span>
+                  <span x-show="detailQuote.discountNote" x-text="`(${detailQuote.discountNote})`"></span>
+                </div>
+              </template>
+              <div x-show="detailQuote.unitPrice" class="text-xs text-gray-400 mt-1" x-text="`单价：${detailQuote.unitPrice}`"></div>
+              <div x-show="detailQuote._priceAsOf" class="text-xs text-gray-400 mt-0.5" x-text="`价格日期：${detailQuote._priceAsOf}`"></div>
+            </div>
+          </template>
+          <template x-if="detailQuote.totalPrice === null || detailQuote.totalPrice === undefined">
+            <div class="text-gray-400">价格待补充</div>
+          </template>
+
+          <div x-show="detailQuote.glass" class="mt-3 pt-3 border-t border-gray-100">
+            <div class="text-xs text-gray-500 mb-1">玻璃配置</div>
+            <div class="text-sm" x-text="detailQuote.glass"></div>
+          </div>
+
+          <div x-show="detailQuote.includes && detailQuote.includes.length" class="mt-3 pt-3 border-t border-gray-100">
+            <div class="text-xs text-gray-500 mb-1.5">报价已包含</div>
+            <div class="flex flex-wrap gap-1.5">
+              <template x-for="inc in (detailQuote.includes || [])" :key="inc">
+                <span class="text-xs px-2 py-0.5 bg-green-50 text-green-700 rounded-full" x-text="inc"></span>
+              </template>
+            </div>
+          </div>
+
+          <div x-show="detailQuote.bonus" class="mt-3 pt-3 border-t border-gray-100">
+            <div class="text-xs text-gray-500 mb-1">赠送/优惠</div>
+            <div class="text-sm text-gray-700" x-text="detailQuote.bonus"></div>
+          </div>
+        </div>
+
+        <!-- 规格表 -->
+        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-gray-100 text-sm font-semibold flex items-center justify-between">
+            <span>型材规格</span>
+            <span x-show="detailQuote._confidence"
+              :class="{
+                'bg-green-100 text-green-700': detailQuote._confidence === 'high',
+                'bg-yellow-100 text-yellow-700': detailQuote._confidence === 'medium',
+                'bg-orange-100 text-orange-700': detailQuote._confidence === 'low'
+              }"
+              class="text-[10px] px-1.5 py-0.5 rounded"
+              x-text="{ high: '把握度：高', medium: '把握度：中', low: '把握度：低' }[detailQuote._confidence]"></span>
+          </div>
+          <table class="w-full text-sm">
+            <tbody>
+              <template x-for="field in specFields" :key="field">
+                <tr class="border-b border-gray-50 last:border-0">
+                  <td class="py-2.5 px-4 text-gray-500 align-top w-28 shrink-0" x-text="labels[field] || field"></td>
+                  <td class="py-2.5 px-4 align-top">
+                    <template x-if="detailQuote.spec[field] !== null && detailQuote.spec[field] !== undefined && detailQuote.spec[field] !== ''">
+                      <div>
+                        <div class="text-gray-900" x-text="detailQuote.spec[field]"></div>
+                        <div x-show="detailQuote.specSource && detailQuote.specSource[field]"
+                          class="text-[10px] text-gray-400 mt-0.5"
+                          x-text="`来源：${detailQuote.specSource[field].file}${detailQuote.specSource[field].page ? ' p.' + detailQuote.specSource[field].page : ''}`"></div>
+                      </div>
+                    </template>
+                    <template x-if="detailQuote.spec[field] === null || detailQuote.spec[field] === undefined || detailQuote.spec[field] === ''">
+                      <div class="text-gray-300">—（未提供）</div>
+                    </template>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 来源 / 备注 -->
+        <div class="bg-white border border-gray-200 rounded-xl p-4 text-xs text-gray-500 space-y-1">
+          <div x-show="detailQuote._source">
+            <span class="text-gray-400">报价来源：</span>
+            <span x-text="`${detailQuote._source?.file || ''}${detailQuote._source?.page ? ' p.' + detailQuote._source.page : ''}`"></span>
+          </div>
+          <div x-show="detailQuote._note" class="text-gray-600">
+            <span class="text-gray-400">备注：</span>
+            <span x-text="detailQuote._note"></span>
+          </div>
+        </div>
+
+        <!-- 详情页底部完整免责声明 -->
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-xs text-yellow-900 space-y-1.5">
+          <div class="font-semibold">⚠️ 数据准确性提醒</div>
+          <p>本站数据由 AI 解析报价单自动整理，<b>不保证准确</b>。请以销售提供的原件为准。建议各位邻居独立思考、仔细核对再做决策。</p>
+          <p>如果你觉得这是软广那就是；如果经销商、销售和你说这里面的数据有误，那以他们给的为准；如果你觉得这些数据不可信，那你要相信自己，你是对的。</p>
+          <p class="font-semibold">总之——独立思考，相信自己的判断。</p>
+        </div>
+      </div>
+    </template>
+
+    <!-- 详情底部对比按钮 -->
+    <div class="fixed bottom-4 left-4 right-4 z-40" x-show="detailQuote">
+      <button
+        @click="toggleSelect(detailKey)"
+        :class="selected.includes(detailKey)
+          ? 'bg-gray-900 text-white'
+          : 'bg-white border-2 border-gray-900 text-gray-900'"
+        class="w-full py-3.5 rounded-full font-semibold shadow-lg flex items-center justify-center gap-2">
+        <span x-text="selected.includes(detailKey) ? `✓ 已加入对比 (${selected.length})` : '加入对比'"></span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ========== 对比页 ========== -->
+  <main x-show="!loading && !error && route === 'compare'" class="pb-32">
+    <div class="p-4">
+      <h1 class="text-lg font-bold mb-2">
+        并排对比
+        <span class="text-sm text-gray-500" x-text="`(${selectedQuotes.length})`"></span>
+      </h1>
+      <div class="text-xs text-gray-500 mb-4">
+        提示：<span class="bg-yellow-100 px-1 rounded">黄色背景</span>表示该字段在勾选方案间存在差异。
+        最多对比 3 个方案。
+      </div>
+
+      <template x-if="selectedQuotes.length < 2">
+        <div class="text-center text-gray-400 py-12 text-sm">
+          请先勾选至少 2 个方案。
+          <button @click="route='list'" class="block mx-auto mt-3 px-4 py-2 bg-gray-900 text-white rounded-full text-sm">返回列表</button>
+        </div>
+      </template>
+
+      <template x-if="selectedQuotes.length >= 2">
+        <div class="overflow-x-auto -mx-4 px-4">
+          <table class="text-sm border-collapse" style="min-width: 100%;">
+            <thead>
+              <tr class="border-b-2 border-gray-300">
+                <th class="compare-sticky-col py-2 px-3 text-left text-xs text-gray-500 font-medium w-24"></th>
+                <template x-for="(q, i) in selectedQuotes" :key="q._key">
+                  <th class="py-2 px-3 text-left align-top min-w-[140px] border-l border-gray-100">
+                    <div class="text-xs text-gray-400 mb-0.5" x-text="q.layoutLabel"></div>
+                    <div class="font-semibold text-sm">
+                      <span x-text="q.brandName"></span><br/>
+                      <span class="text-gray-600 font-normal" x-text="q.seriesName"></span>
+                    </div>
+                    <button @click="toggleSelect(q._key)" class="mt-1 text-[10px] text-red-400">移除</button>
+                  </th>
+                </template>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- 价格行（永远高亮区分） -->
+              <tr class="border-b border-gray-100">
+                <td class="compare-sticky-col py-2.5 px-3 text-gray-500 text-xs font-medium">总价</td>
+                <template x-for="q in selectedQuotes" :key="q._key + '-price'">
+                  <td class="py-2.5 px-3 border-l border-gray-100">
+                    <template x-if="q.totalPrice !== null && q.totalPrice !== undefined">
+                      <div class="font-bold text-base" x-text="`¥${q.totalPrice.toLocaleString()}`"></div>
+                    </template>
+                    <template x-if="q.totalPrice === null || q.totalPrice === undefined">
+                      <div class="text-gray-400 text-xs">待补</div>
+                    </template>
+                  </td>
+                </template>
+              </tr>
+
+              <!-- 玻璃配置 -->
+              <tr class="border-b border-gray-100" :class="{ 'diff-row': isDiff('glass') }">
+                <td class="compare-sticky-col py-2.5 px-3 text-gray-500 text-xs font-medium">玻璃配置</td>
+                <template x-for="q in selectedQuotes" :key="q._key + '-glass'">
+                  <td class="py-2.5 px-3 text-xs border-l border-gray-100" x-text="q.glass || '—'"></td>
+                </template>
+              </tr>
+
+              <!-- 变体 -->
+              <tr class="border-b border-gray-100" :class="{ 'diff-row': isDiff('variantNote') }">
+                <td class="compare-sticky-col py-2.5 px-3 text-gray-500 text-xs font-medium">变体说明</td>
+                <template x-for="q in selectedQuotes" :key="q._key + '-var'">
+                  <td class="py-2.5 px-3 text-xs border-l border-gray-100" x-text="q.variantNote || '—'"></td>
+                </template>
+              </tr>
+
+              <!-- 包含项 -->
+              <tr class="border-b border-gray-100" :class="{ 'diff-row': isDiff('includesStr') }">
+                <td class="compare-sticky-col py-2.5 px-3 text-gray-500 text-xs font-medium">已包含</td>
+                <template x-for="q in selectedQuotes" :key="q._key + '-inc'">
+                  <td class="py-2.5 px-3 text-xs border-l border-gray-100" x-text="(q.includes || []).join('、') || '—'"></td>
+                </template>
+              </tr>
+
+              <!-- 赠送 -->
+              <tr class="border-b border-gray-100" :class="{ 'diff-row': isDiff('bonus') }">
+                <td class="compare-sticky-col py-2.5 px-3 text-gray-500 text-xs font-medium">赠送</td>
+                <template x-for="q in selectedQuotes" :key="q._key + '-bonus'">
+                  <td class="py-2.5 px-3 text-xs border-l border-gray-100" x-text="q.bonus || '—'"></td>
+                </template>
+              </tr>
+
+              <!-- spec 字段 -->
+              <template x-for="field in specFields" :key="field">
+                <tr class="border-b border-gray-100" :class="{ 'diff-row': isSpecDiff(field) }">
+                  <td class="compare-sticky-col py-2.5 px-3 text-gray-500 text-xs font-medium" x-text="labels[field] || field"></td>
+                  <template x-for="q in selectedQuotes" :key="q._key + '-' + field">
+                    <td class="py-2.5 px-3 text-xs border-l border-gray-100">
+                      <span x-text="(q.spec && (q.spec[field] !== null && q.spec[field] !== undefined && q.spec[field] !== '')) ? q.spec[field] : '—'"
+                        :class="(q.spec && (q.spec[field] !== null && q.spec[field] !== undefined && q.spec[field] !== '')) ? '' : 'text-gray-300'"></span>
+                    </td>
+                  </template>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+
+      <!-- 对比页底部完整免责声明 -->
+      <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-xs text-yellow-900 space-y-1.5">
+        <div class="font-semibold">⚠️ 数据准确性提醒</div>
+        <p>本站数据由 AI 解析报价单自动整理，<b>不保证准确</b>。请以销售提供的原件为准。</p>
+        <p>如果你觉得这是软广那就是；如果经销商、销售和你说这里面的数据有误，那以他们给的为准；如果你觉得这些数据不可信，那你要相信自己，你是对的。</p>
+        <p class="font-semibold">总之——独立思考，相信自己的判断。</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== 底部弹窗：户型筛选 ========== -->
+  <div x-show="sheet" x-transition.opacity class="fixed inset-0 bg-black/40 z-50" @click="sheet = null"></div>
+  <div
+    x-show="sheet"
+    x-transition:enter="transition transform duration-200"
+    x-transition:enter-start="translate-y-full"
+    x-transition:enter-end="translate-y-0"
+    x-transition:leave="transition transform duration-150"
+    x-transition:leave-start="translate-y-0"
+    x-transition:leave-end="translate-y-full"
+    class="fixed bottom-0 left-0 right-0 bg-white rounded-t-2xl z-50 max-h-[80vh] flex flex-col">
+
+    <div class="flex items-center justify-between p-4 border-b border-gray-200">
+      <h3 class="font-semibold" x-text="sheet === 'layout' ? '按户型筛选' : '按品牌筛选'"></h3>
+      <button @click="sheet = null" class="text-gray-400 text-sm">完成</button>
+    </div>
+
+    <div class="overflow-y-auto p-2">
+      <!-- 户型 -->
+      <template x-if="sheet === 'layout'">
+        <div>
+          <template x-for="l in currentLayouts" :key="l.id">
+            <label class="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg cursor-pointer">
+              <input type="checkbox" :value="l.id" x-model="filterLayoutIds" class="w-5 h-5"/>
+              <span x-text="l.label"></span>
+              <span class="ml-auto text-xs text-gray-400" x-text="`${countByLayout(l.id)} 条`"></span>
+            </label>
+          </template>
+        </div>
+      </template>
+
+      <!-- 品牌 -->
+      <template x-if="sheet === 'brand'">
+        <div>
+          <template x-for="b in currentBrands" :key="b.id">
+            <label class="flex items-center gap-3 p-3 hover:bg-gray-50 rounded-lg cursor-pointer">
+              <input type="checkbox" :value="b.id" x-model="filterBrandIds" class="w-5 h-5"/>
+              <span x-text="b.name"></span>
+              <span class="ml-auto text-xs text-gray-400" x-text="`${countByBrand(b.id)} 条`"></span>
+            </label>
+          </template>
+        </div>
+      </template>
+    </div>
+
+    <div class="p-3 border-t border-gray-100 flex gap-2">
+      <button
+        @click="sheet === 'layout' ? filterLayoutIds = [] : filterBrandIds = []"
+        class="flex-1 py-2.5 border border-gray-300 rounded-full text-sm">清除</button>
+      <button @click="sheet = null" class="flex-1 py-2.5 bg-gray-900 text-white rounded-full text-sm font-medium">查看结果</button>
+    </div>
+  </div>
+
+<script>
+function app() {
+  return {
+    // --- 状态 ---
+    loading: true,
+    error: null,
+    route: 'list',
+    sheet: null,
+    disclaimerOpen: false,
+
+    indexData: null,
+    phases: [],
+    currentPhaseId: null,
+    phaseData: null,
+
+    allQuotes: [],         // 当前 phase 拍平后的所有报价行
+    selected: [],          // 勾选的 quote _key 列表
+    detailKey: null,       // 详情页当前 key
+
+    // 筛选
+    filterLayoutIds: [],
+    filterBrandIds: [],
+    filterThreeGlass: false,
+    hideOffCommunity: true,
+    sortOrder: 'asc',
+
+    labels: {},
+
+    specFields: [
+      'profileBrand', 'profileGrade', 'wallThicknessMm', 'frameDepthMm',
+      'thermalBreakStrip', 'sealStrip', 'surfaceTreatment',
+      'hardwareBrand', 'screen', 'glassBrand', 'openingType',
+      'warrantyYears', 'warrantyDetail', 'insurer',
+      'drainage', 'kValue', 'soundRating', 'windRating', 'colors'
+    ],
+
+    // --- 初始化 ---
+    async init() {
+      try {
+        const idx = await fetch('./data/index.json').then(r => r.json());
+        this.indexData = idx;
+        this.phases = idx.phases;
+        this.labels = idx.labels || {};
+        const def = idx.phases.find(p => p.default) || idx.phases[0];
+        await this.loadPhase(def.id);
+        this.parseHash();
+        window.addEventListener('hashchange', () => this.parseHash());
+      } catch (e) {
+        this.error = e.message || String(e);
+      } finally {
+        this.loading = false;
+      }
+    },
+
+    async loadPhase(id) {
+      const ph = this.phases.find(p => p.id === id);
+      if (!ph) return;
+      try {
+        // 兼容两种结构：
+        // 1) ph.dir 指向目录（如 "phase-3"）→ 读 _brands.json 再并行拉取每个品牌
+        // 2) ph.file 指向单文件（旧结构）
+        const dir = ph.dir || (ph.file && ph.file.endsWith('.json') ? null : ph.id);
+        let data;
+        if (dir) {
+          const idx = await fetch(`./data/${dir}/_brands.json`).then(r => {
+            if (!r.ok) throw new Error(`无法加载 ${dir}/_brands.json`);
+            return r.json();
+          });
+          const brandFiles = await Promise.all(
+            (idx.brands || []).map(b =>
+              fetch(`./data/${dir}/${b.file}`).then(r => {
+                if (!r.ok) {
+                  console.warn(`Brand file ${b.file} 加载失败`);
+                  return null;
+                }
+                return r.json();
+              }).catch(err => {
+                console.warn(`Brand file ${b.file}: ${err.message}`);
+                return null;
+              })
+            )
+          );
+          data = {
+            phase: idx.phase,
+            meta: idx.meta,
+            brands: brandFiles.filter(Boolean),
+          };
+        } else {
+          data = await fetch(`./data/${ph.file}`).then(r => r.json());
+        }
+        this.phaseData = data;
+        this.currentPhaseId = id;
+        this.allQuotes = this.flatten(data);
+        this.selected = [];
+        this.filterLayoutIds = [];
+        this.filterBrandIds = [];
+      } catch (e) {
+        this.error = `加载该楼盘期数据失败：${e.message}`;
+      }
+    },
+
+    flatten(data) {
+      const rows = [];
+      (data.brands || []).forEach(b => {
+        (b.series || []).forEach(s => {
+          (s.quotes || []).forEach((q, qi) => {
+            rows.push({
+              _key: `${b.id}::${s.id}::${q.layoutId}::${qi}`,
+              brandId: b.id,
+              brandName: b.name,
+              seriesId: s.id,
+              seriesName: s.name,
+              spec: s.spec || {},
+              specSource: s.specSource || {},
+              _confidence: s._confidence,
+              ...q,
+              _chips: this.buildChips(s, q),
+            });
+          });
+          // 系列没报价时也展示
+          if (!s.quotes || s.quotes.length === 0) {
+            rows.push({
+              _key: `${b.id}::${s.id}::nodata`,
+              brandId: b.id,
+              brandName: b.name,
+              seriesId: s.id,
+              seriesName: s.name,
+              spec: s.spec || {},
+              specSource: s.specSource || {},
+              _confidence: s._confidence,
+              layoutId: 'unknown',
+              layoutLabel: '价格待补',
+              totalPrice: null,
+              _note: s._note,
+              _chips: this.buildChips(s, {}),
+            });
+          }
+        });
+      });
+      return rows;
+    },
+
+    buildChips(series, quote) {
+      const chips = [];
+      const s = series.spec || {};
+      if (s.warrantyYears) chips.push(`${s.warrantyYears}年质保`);
+      if (s.hardwareBrand) chips.push(`${s.hardwareBrand}五金`);
+      if (s.insurer) chips.push(s.insurer);
+      if (quote.bonus) chips.push('含赠送');
+      return chips.slice(0, 3);
+    },
+
+    // --- 户型 / 品牌列表（当前 phase 内） ---
+    get currentLayouts() {
+      if (!this.indexData) return [];
+      const phaseId = this.currentPhaseId;
+      const used = new Set(this.allQuotes.map(q => q.layoutId));
+      return (this.indexData.layouts || []).filter(l =>
+        (!l.phases || l.phases.includes(phaseId)) && used.has(l.id)
+      );
+    },
+
+    get currentBrands() {
+      const seen = new Map();
+      this.allQuotes.forEach(q => {
+        if (!seen.has(q.brandId)) seen.set(q.brandId, { id: q.brandId, name: q.brandName });
+      });
+      return [...seen.values()];
+    },
+
+    countByLayout(layoutId) {
+      return this.allQuotes.filter(q => q.layoutId === layoutId).length;
+    },
+
+    countByBrand(brandId) {
+      return this.allQuotes.filter(q => q.brandId === brandId).length;
+    },
+
+    // --- 筛选/排序 ---
+    get filteredQuotes() {
+      let list = this.allQuotes.slice();
+      if (this.filterLayoutIds.length) {
+        list = list.filter(q => this.filterLayoutIds.includes(q.layoutId));
+      }
+      if (this.filterBrandIds.length) {
+        list = list.filter(q => this.filterBrandIds.includes(q.brandId));
+      }
+      if (this.filterThreeGlass) {
+        list = list.filter(q => {
+          const g = (q.glass || '') + ' ' + (q.variantNote || '');
+          return /三玻|夹胶/.test(g);
+        });
+      }
+      if (this.hideOffCommunity) {
+        list = list.filter(q => !(q.layoutId || '').startsWith('tangyi-'));
+      }
+      list.sort((a, b) => {
+        const pa = a.totalPrice ?? (this.sortOrder === 'asc' ? Infinity : -Infinity);
+        const pb = b.totalPrice ?? (this.sortOrder === 'asc' ? Infinity : -Infinity);
+        return this.sortOrder === 'asc' ? pa - pb : pb - pa;
+      });
+      return list;
+    },
+
+    hasFilters() {
+      return this.filterLayoutIds.length || this.filterBrandIds.length || this.filterThreeGlass || !this.hideOffCommunity;
+    },
+
+    resetFilters() {
+      this.filterLayoutIds = [];
+      this.filterBrandIds = [];
+      this.filterThreeGlass = false;
+      this.hideOffCommunity = true;
+    },
+
+    // --- 选中 / 详情 ---
+    toggleSelect(key) {
+      const i = this.selected.indexOf(key);
+      if (i >= 0) {
+        this.selected.splice(i, 1);
+      } else {
+        if (this.selected.length >= 3) {
+          alert('最多对比 3 个方案');
+          return;
+        }
+        this.selected.push(key);
+      }
+    },
+
+    get detailQuote() {
+      return this.allQuotes.find(q => q._key === this.detailKey);
+    },
+
+    get selectedQuotes() {
+      return this.selected
+        .map(k => this.allQuotes.find(q => q._key === k))
+        .filter(Boolean);
+    },
+
+    // --- 差异检测 ---
+    isDiff(field) {
+      const qs = this.selectedQuotes;
+      if (qs.length < 2) return false;
+      const vals = qs.map(q => {
+        if (field === 'includesStr') return (q.includes || []).slice().sort().join('|');
+        return q[field] ?? null;
+      });
+      return new Set(vals.map(v => v == null ? '' : String(v))).size > 1;
+    },
+
+    isSpecDiff(field) {
+      const qs = this.selectedQuotes;
+      if (qs.length < 2) return false;
+      const vals = qs.map(q => {
+        const v = q.spec?.[field];
+        return v == null || v === '' ? '' : String(v);
+      });
+      return new Set(vals).size > 1;
+    },
+
+    // --- 楼盘切换 ---
+    async switchPhase(id) {
+      if (id === this.currentPhaseId) return;
+      this.loading = true;
+      await this.loadPhase(id);
+      this.loading = false;
+    },
+
+    // --- hash 路由 ---
+    parseHash() {
+      const h = window.location.hash.replace(/^#/, '');
+      if (h.startsWith('/detail/')) {
+        this.detailKey = decodeURIComponent(h.slice('/detail/'.length));
+        this.route = 'detail';
+      } else if (h.startsWith('/compare')) {
+        this.route = 'compare';
+      } else {
+        this.route = 'list';
+      }
+    },
+  };
+}
+</script>
+
+</body>
+</html>

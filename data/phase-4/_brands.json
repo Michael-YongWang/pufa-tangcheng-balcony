@@ -1,0 +1,11 @@
+{
+  "$schema": "../schema.json",
+  "phase": "四期",
+  "meta": {
+    "communityName": "浦发唐城四期",
+    "collectedAt": null,
+    "currency": "CNY",
+    "note": "占位文件，待四期报价进入后填充"
+  },
+  "brands": []
+}
